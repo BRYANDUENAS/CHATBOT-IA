@@ -1,0 +1,46 @@
+<!-- Botón de chat flotante -->
+<button (click)="toggleChat()" class="chat-button">
+  <i class="fas fa-comment-dots fa-2x"></i>
+</button>
+
+<!-- Contenedor del chat -->
+@if (isChatOpen()) {
+  <div class="chat-container">
+    <div class="chat-card">
+      <div class="chat-header">
+        <h5>Chat de Ayuda</h5>
+        <button (click)="closeChat()" class="close-button">&times;</button>
+      </div>
+      <div #chatMessages class="chat-body">
+        @for (msg of messages(); track $index) {
+          <div [class.user-message]="msg.isUser" [class.bot-message]="!msg.isUser">
+            @if (msg.imageUrl) {
+              <img [src]="msg.imageUrl" alt="Imagen enviada" class="uploaded-image">
+            }
+            @if (msg.text) {
+              <span>{{ msg.text }}</span>
+            }
+            <small>{{ msg.timestamp | date:'shortTime' }}</small>
+          </div>
+        }
+      </div>
+      <div class="chat-footer">
+        <div class="input-group">
+          <input type="text" 
+                 [(ngModel)]="userMessage" 
+                 (keypress.enter)="sendMessage()" 
+                 class="message-input" 
+                 placeholder="Escribe tu mensaje...">
+          <button (click)="sendMessage()" class="send-button">Enviar</button>
+        </div>
+        <div class="file-upload">
+          <label for="fileInput" class="upload-label">
+            <i class="fas fa-image"></i> Subir imagen
+          </label>
+          <input #fileInput id="fileInput" type="file" accept="image/*" 
+                 (change)="onFileSelected($event)" style="display: none;">
+        </div>
+      </div>
+    </div>
+  </div>
+}

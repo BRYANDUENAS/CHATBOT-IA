@@ -1,0 +1,164 @@
+/* Estilos del botón flotante */
+.chat-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #0d6efd;
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+}
+
+/* Contenedor del chat */
+.chat-container {
+  position: fixed;
+  width: 390px;
+  bottom: 80px;
+  right: 20px;
+  height: 500px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+}
+
+.chat-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Encabezado del chat */
+.chat-header {
+  background-color: #0d6efd;
+  color: white;
+  padding: 12px 16px;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-header h5 {
+  margin: 0;
+}
+
+.close-button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Cuerpo del chat */
+.chat-body {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.user-message {
+  text-align: right;
+  margin-bottom: 12px;
+}
+
+.bot-message {
+  text-align: left;
+  margin-bottom: 12px;
+}
+
+.user-message span, .bot-message span {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 18px;
+  max-width: 80%;
+}
+
+.user-message span {
+  background-color: #0d6efd;
+  color: white;
+}
+
+.bot-message span {
+  background-color: #e9ecef;
+  color: #212529;
+}
+
+small {
+  display: block;
+  font-size: 0.75rem;
+  color: #6c757d;
+  margin-top: 4px;
+}
+
+/* Pie del chat */
+.chat-footer {
+  padding: 12px;
+  border-top: 1px solid #dee2e6;
+}
+
+.input-group {
+  display: flex;
+}
+
+.message-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #ced4da;
+  border-radius: 4px 0 0 4px;
+  outline: none;
+}
+
+.send-button {
+  padding: 8px 16px;
+  background-color: #0d6efd;
+  color: white;
+  border: none;
+  border-radius: 0 4px 4px 0;
+  cursor: pointer;
+}
+
+.send-button:hover {
+  background-color: #0b5ed7;
+}
+
+/* Estilos para la subida de imágenes */
+.uploaded-image {
+  max-width: 100%;
+  max-height: 200px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  border: 1px solid #ddd;
+}
+
+.file-upload {
+  margin-top: 10px;
+}
+
+.upload-label {
+  display: inline-block;
+  padding: 8px 12px;
+  background-color: #6c757d;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.upload-label:hover {
+  background-color: #5a6268;
+}
+
+.upload-label i {
+  margin-right: 5px;
+}
