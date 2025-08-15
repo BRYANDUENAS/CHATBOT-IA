@@ -162,3 +162,16 @@ small {
 .upload-label i {
   margin-right: 5px;
 }
+
+.generate-image-button {
+  background-color: #4CAF50; /* Verde */
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  margin-left: 5px;
+}
+
+.generate-image-button:hover {
+  background-color: #45a049;
+}

@@ -25,22 +25,29 @@
         }
       </div>
       <div class="chat-footer">
-        <div class="input-group">
-          <input type="text" 
-                 [(ngModel)]="userMessage" 
-                 (keypress.enter)="sendMessage()" 
-                 class="message-input" 
-                 placeholder="Escribe tu mensaje...">
+  <div class="input-group">
+    <input type="text"
+           [(ngModel)]="userMessage"
+           (keypress.enter)="sendMessage()"
+           class="message-input"
+           placeholder="Escribe tu mensaje...">
+
+          <!-- Botón para enviar texto -->
           <button (click)="sendMessage()" class="send-button">Enviar</button>
+
+          <!-- Botón para generar imagen -->
+          <button (click)="generateImage()" class="generate-image-button">Generar Imagen</button>
         </div>
+
         <div class="file-upload">
           <label for="fileInput" class="upload-label">
             <i class="fas fa-image"></i> Subir imagen
           </label>
-          <input #fileInput id="fileInput" type="file" accept="image/*" 
-                 (change)="onFileSelected($event)" style="display: none;">
+          <input #fileInput id="fileInput" type="file" accept="image/*"
+                (change)="onFileSelected($event)" style="display: none;">
         </div>
       </div>
+
     </div>
   </div>
 }
